@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 style="margin-bottom: 18px;">Analyzed Message Board</h2>
+
+{% if records %}
+<div class="board-grid">
+    {% for col_name in ['Safe', 'Spam', 'Fraud', 'Phishing'] %}
+        {% set col_items = records | selectattr('category', 'equalto', col_name) | list %}
+        <div>
+            <div class="board-col-header">
+                <span>{{ col_name }}</span>
+                <span class="count-box">{{ col_items | length }}</span>
+            </div>
+
+            {% for r in col_items %}
+            <a href="{{ url_for('result', record_id=r.id) }}"
+               class="msg-card {% if r.category == 'Phishing' or r.risk_score >= 76 %}dark-feature{% endif %}">
+                <div class="msg-card-title">
+                    <span class="mono">{{ r.sender_id or 'Unknown' }}</span>
+                    <span class="mono">{{ r.risk_score }}/100</span>
+                </div>
+                <div class="msg-card-snippet">{{ r.message }}</div>
+                <div class="msg-card-meta">
+                    <span class="meta-pill">{{ r.created_at[:10] }}</span>
+                    <span>{{ r.risk_level }}</span>
+                </div>
+            </a>
+            {% else %}
+                <p style="font-size: 0.82rem;">No {{ col_name|lower }} messages yet.</p>
+            {% endfor %}
+        </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <p>No messages analyzed yet. Run your first scan to populate the board.</p>
+    <a href="{{ url_for('analyze') }}" class="btn">+ New Scan</a>
+</div>
+{% endif %}
+{% endblock %}

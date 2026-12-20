@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Admin Dashboard</h2>
+    <div class="grid">
+        <div class="stat-box">
+            <div class="stat-num">{{ total_scans }}</div>
+            <div>Total Scans</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num" style="color: #dc2626;">{{ total_reports }}</div>
+            <div>User Reports</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num" style="color: #ea580c;">{{ counts.Fraud + counts.Phishing }}</div>
+            <div>High-Risk Threats</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num" style="color: #16a34a;">{{ counts.Safe }}</div>
+            <div>Safe Messages</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Recent User Feedback / Reports</h3>
+    {% if reports %}
+    <div style="overflow-x: auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Message</th>
+                    <th>Predicted</th>
+                    <th>Actual</th>
+                    <th>Notes</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for rep in reports %}
+                <tr>
+                    <td>{{ rep.id }}</td>
+                    <td>{{ rep.message[:45] }}{% if rep.message|length > 45 %}...{% endif %}</td>
+                    <td>{{ rep.predicted_category or "—" }}</td>
+                    <td><span class="badge bg-{{ rep.actual_category|lower }}">{{ rep.actual_category }}</span></td>
+                    <td>{{ rep.notes or "—" }}</td>
+                    <td>{{ rep.created_at }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p>No user reports submitted yet.</p>
+    {% endif %}
+</div>
+{% endblock %}

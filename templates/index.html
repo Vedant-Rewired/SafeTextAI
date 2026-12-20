@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card-cream">
+    <div class="kpi-grid">
+        <div>
+            <div class="kpi-value">4</div>
+            <div class="kpi-label">Threat Categories</div>
+        </div>
+        <div>
+            <div class="kpi-value">0–100</div>
+            <div class="kpi-label">Hybrid Risk Score</div>
+        </div>
+        <div>
+            <div class="kpi-value">DLT</div>
+            <div class="kpi-label">Official Bank ID Check</div>
+        </div>
+        <div>
+            <div class="kpi-value">ML</div>
+            <div class="kpi-label">TF-IDF + LogReg Engine</div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h1>Message Security Workspace</h1>
+    <p>
+        Paste any SMS, WhatsApp, or email message along with its Sender ID. SafeText AI checks
+        the text pattern, flags suspicious links and urgency tactics, and verifies whether a
+        banking alert actually came from an official registered bank header.
+    </p>
+    <div style="margin-top: 18px; display: flex; gap: 12px;">
+        <a href="{{ url_for('analyze') }}" class="btn">+ Analyze a Message</a>
+        <a href="{{ url_for('statistics') }}" class="btn btn-secondary">View Analytics</a>
+    </div>
+</div>
+{% endblock %}

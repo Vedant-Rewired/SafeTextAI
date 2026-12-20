@@ -1,0 +1,43 @@
+message,category
+"Hey, are we meeting at the library today at 4 PM?",Safe
+"Don't forget to bring the project notes tomorrow morning.",Safe
+"Mom said dinner will be ready by 8 PM.",Safe
+"Your OTP for login is 482931. Do not share it with anyone.",Safe
+"Your A/C XX1234 is debited by Rs. 1,250.00 on 20-12-26 at Swiggy. Avl Bal: Rs. 15,400.00.",Safe
+"Dear Customer, Rs. 5,000.00 has been credited to your A/C XX5678 via UPI.",Safe
+"Your HDFC Bank credit card bill of Rs. 3,420 is due on 05-01-27.",Safe
+"Thanks for sending the assignment PDF, I will review it tonight.",Safe
+"Can you call me when you are free?",Safe
+"Happy Birthday! Wishing you a great year ahead.",Safe
+"Meeting has been rescheduled to Friday at 11 AM.",Safe
+"Your Amazon order has been shipped and will arrive by tomorrow.",Safe
+"FLAT 80% OFF on all fashion brands this weekend only! Shop now.",Spam
+"Mega Sale! Buy 1 Get 2 Free on all smartphones. Limited stock available.",Spam
+"Upgrade your broadband plan today and get 3 months free streaming!",Spam
+"Exclusive offer just for you! Get a personal loan at low interest rates. Reply YES.",Spam
+"Hurry! Last day to claim your 50% discount coupon at SuperMart.",Spam
+"Special Diwali offer! Zero down payment on laptops and TVs.",Spam
+"Get free gym membership trial for 7 days. Call us now to book your slot.",Spam
+"Earn extra income from home using our shopping app. Download today!",Spam
+"Big Billion Days are live! Grab deals up to 70% off on electronics.",Spam
+"Flash sale starts in 1 hour! Use code SAVE20 at checkout.",Spam
+"Congratulations! You have won Rs. 50,000 in the lucky draw. Click here to claim now!",Fraud
+"You are selected for a Rs. 10,00,000 lottery prize! Send your bank details to claim immediately.",Fraud
+"Earn Rs. 5,000 daily from home by just liking YouTube videos. WhatsApp us now!",Fraud
+"Double your money in 7 days guaranteed! Join our VIP crypto investment group today.",Fraud
+"Claim your free iPhone 16 Pro now! Pay only Rs. 499 shipping fee at http://free-gift-win.xyz",Fraud
+"Your SIM won a KBC lottery of Rs. 25 Lakhs! Contact manager at 9876543210 immediately.",Fraud
+"Instant loan approved without documents! Transfer Rs. 1,500 processing fee to receive Rs. 1 Lakh.",Fraud
+"Congratulations! Your mobile number won a brand new car. Click bit.ly/claim-car-now.",Fraud
+"Part-time job offer! Earn Rs. 3,000 per day working 2 hours on Telegram. Limited seats!",Fraud
+"You received a cashback reward of Rs. 4,999! Scan this QR code and enter PIN to receive money.",Fraud
+"URGENT: Your bank account will be blocked today. Update your KYC immediately at http://bank-kyc-update.xyz",Phishing
+"Dear customer, your HDFC account is suspended due to pending PAN update. Verify now: http://hdfc-verify.top",Phishing
+"Your SBI YONO account has been locked. Click bit.ly/sbi-unlock to reactivate within 24 hours.",Phishing
+"WARNING: Electricity bill unpaid! Power will be disconnected tonight at 9:30 PM. Call 9123456789 immediately.",Phishing
+"Alert: Unusual login detected on your account. Share the 6-digit OTP to cancel this transaction.",Phishing
+"Your UPI ID will expire in 2 hours. Click here to verify your bank details and avoid suspension.",Phishing
+"Income Tax refund of Rs. 12,450 is pending. Submit your card number and CVV here: http://it-refund-in.xyz",Phishing
+"Your FASTag is blacklisted! Recharge immediately using this link: http://fastag-pay-update.com",Phishing
+"Verify your password immediately or your email account will be permanently deleted.",Phishing
+"Your debit card is blocked. Send your card number, expiry date, and OTP to unblock now.",Phishing

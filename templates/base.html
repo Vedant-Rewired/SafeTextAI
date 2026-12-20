@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeText AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <aside class="sidebar">
+        <a href="{{ url_for('index') }}" class="brand">SafeText.</a>
+
+        <div class="nav-section-label">Workspace</div>
+        <a href="{{ url_for('index') }}" class="nav-link {% if request.endpoint == 'index' %}active{% endif %}">
+            Dashboard
+        </a>
+        <a href="{{ url_for('analyze') }}" class="nav-link {% if request.endpoint == 'analyze' %}active{% endif %}">
+            Analyze Message
+        </a>
+        <a href="{{ url_for('history') }}" class="nav-link {% if request.endpoint == 'history' %}active{% endif %}">
+            Message Board
+        </a>
+        <a href="{{ url_for('statistics') }}" class="nav-link {% if request.endpoint == 'statistics' %}active{% endif %}">
+            Analytics
+        </a>
+
+        <div class="nav-section-label">System</div>
+        <a href="{{ url_for('report') }}" class="nav-link {% if request.endpoint == 'report' %}active{% endif %}">
+            Report Error
+        </a>
+        <a href="{{ url_for('admin') }}" class="nav-link {% if request.endpoint == 'admin' %}active{% endif %}">
+            Admin Panel
+        </a>
+
+        <div class="sidebar-footer">
+            SafeText AI v1.0<br>
+            Local SQLite Engine
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-header">
+            <div class="top-search">
+                <span>&#8981;</span>
+                <input type="text" placeholder="Search messages or sender IDs..." disabled>
+            </div>
+            <div class="top-actions">
+                <a href="{{ url_for('history') }}" class="btn btn-secondary">View History</a>
+                <a href="{{ url_for('analyze') }}" class="btn">+ New Scan</a>
+            </div>
+        </header>
+
+        <main class="content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

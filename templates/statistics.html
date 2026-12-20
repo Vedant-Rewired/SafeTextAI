@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Detection Statistics</h2>
+    <p>Total Messages Analyzed: <strong>{{ total }}</strong></p>
+
+    <div class="grid">
+        <div class="stat-box">
+            <div class="stat-num" style="color: #16a34a;">{{ counts.Safe }}</div>
+            <div>Safe</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num" style="color: #d97706;">{{ counts.Spam }}</div>
+            <div>Spam</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num" style="color: #ea580c;">{{ counts.Fraud }}</div>
+            <div>Fraud</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-num" style="color: #dc2626;">{{ counts.Phishing }}</div>
+            <div>Phishing</div>
+        </div>
+    </div>
+
+    <div class="chart-wrap">
+        <canvas id="statsChart"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById("statsChart").getContext("2d");
+    new Chart(ctx, {
+        type: "doughnut",
+        data: {
+            labels: ["Safe", "Spam", "Fraud", "Phishing"],
+            datasets: [{
+                data: [{{ counts.Safe }}, {{ counts.Spam }}, {{ counts.Fraud }}, {{ counts.Phishing }}],
+                backgroundColor: ["#16a34a", "#d97706", "#ea580c", "#dc2626"]
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { position: "bottom" }
+            }
+        }
+    });
+</script>
+{% endblock %}

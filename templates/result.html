@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>Detection Result</h2>
+
+    <p><strong>Sender ID:</strong> {{ item.sender_id or "Not provided" }}</p>
+    <p><strong>Message:</strong> {{ item.message }}</p>
+
+    <div style="margin: 18px 0;">
+        <span class="badge bg-{{ item.category|lower }}">{{ item.category }}</span>
+        <span class="badge bg-{{ item.risk_level|lower }}">Risk Level: {{ item.risk_level }}</span>
+        {% if item.sender_status == "VERIFIED_OFFICIAL" %}
+            <span class="badge bg-low">Verified Official Bank ID</span>
+        {% elif item.sender_status == "UNAUTHORIZED_SPOOF" %}
+            <span class="badge bg-critical">Unauthorized / Unofficial Sender</span>
+        {% endif %}
+    </div>
+
+    <div class="score-box">Risk Score: {{ item.risk_score }} / 100</div>
+    <p><strong>AI Confidence:</strong> {{ item.confidence }}%</p>
+
+    <div class="progress-bg">
+        <div class="progress-fill bg-{{ item.risk_level|lower }}" style="width: {{ item.risk_score }}%;"></div>
+    </div>
+
+    <h3>Reasons & Red Flags</h3>
+    <ul class="reasons-list">
+        {% for reason in reasons %}
+            <li>{{ reason }}</li>
+        {% endfor %}
+    </ul>
+
+    <h3>Safety Recommendation</h3>
+    <div class="alert {% if item.risk_score >= 51 %}alert-error{% else %}alert-success{% endif %}">
+        {{ item.recommendation }}
+    </div>
+
+    <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap: wrap;">
+        <a href="{{ url_for('analyze') }}" class="btn">Analyze Another</a>
+        <a href="{{ url_for('report', message=item.message, predicted=item.category) }}" class="btn btn-secondary">Report Incorrect Result</a>
+    </div>
+</div>
+{% endblock %}
